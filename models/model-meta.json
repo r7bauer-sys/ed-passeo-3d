@@ -1,0 +1,103 @@
+{
+  "modelName": "Edifício Passeo Higienópolis",
+  "sourceFile": "EDF PASSEO HIG.skp",
+  "sourceSizeBytes": 169834200,
+  "skpVersion": "{25.0.571}",
+  "skpUnits": "Centimeter",
+  "definitionCount": 1653,
+  "materialCount": 206,
+  "textureCount": 61,
+  "layerCount": 31,
+  "layerNames": [
+    "Layer0",
+    "06",
+    "PergoLab_Pilares",
+    "PergoLab_Vigas",
+    "PergoLab_Caibros",
+    "PergoLab_Ripado",
+    "PergoLab_Fechamentos",
+    "PergoLab_Ferragens",
+    "PergoLab_Cobertura",
+    "PergoLab_Deck_Tabuas",
+    "PergoLab_Deck_Barrotes",
+    "PergoLab_Deck_Estrutura",
+    "PergoLab_Deck_Apoios",
+    "PergoLab_Deck_Acabamento",
+    "PergoLab_Deck_Piscina",
+    "PergoLab_Deck_Laterais",
+    "plant",
+    "PergoLab_Iluminacao",
+    "MOB_Caixaria",
+    "MOB_Frentes_Portas",
+    "MOB_Ferragens_Puxadores",
+    "MOB_Marmoraria",
+    "MOB_Cabeceira",
+    "MOB_Estofado",
+    "MOB_Cama_Ref",
+    "04_Metais_Ferragens",
+    "MESTRE MADEIRA",
+    "MESTRE ALUMÍNIO",
+    "MESTRE FITAS",
+    "MESTRE TECIDO",
+    "MOB_Eletros"
+  ],
+  "exportMode": "instanced_glb",
+  "cameraScaleUsed": 0.0254,
+  "scenes": [
+    {
+      "name": "Vista do SketchUp",
+      "eye": [
+        51.5454,
+        3.0585,
+        -28.5597
+      ],
+      "target": [
+        106.8764,
+        -6.9883,
+        -39.5837
+      ],
+      "up": [
+        0.1719,
+        0.9845,
+        -0.0343
+      ],
+      "fov": 80,
+      "isPerspective": true
+    }
+  ],
+  "rawSizeBytes": 145221780,
+  "optimizedSizeBytes": 9338892,
+  "fullBounds": {
+    "min": [
+      -14.619,
+      -33.622,
+      -94.144
+    ],
+    "max": [
+      149.251,
+      60.792,
+      69.726
+    ]
+  },
+  "denseBounds": {
+    "min": [
+      48.824,
+      -0.033,
+      -34.594
+    ],
+    "max": [
+      86.55,
+      4.44,
+      0.15
+    ]
+  },
+  "totalTriangles": 1055947,
+  "meshNodeCount": 284,
+  "uniqueMeshes": 284,
+  "glbMaterials": 127,
+  "glbTextures": 47,
+  "originalTriangles": 4016585,
+  "originalMeshNodeCount": 8603,
+  "uniqueTriangles": 287338,
+  "instancedNodes": 219
+}

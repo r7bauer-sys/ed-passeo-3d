@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Edifício Passeo Higienópolis — Maquete 3D Interativa</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23181a1d'/%3E%3Cpath d='M9 24V10l7-4 7 4v14h-4v-7h-6v7H9z' fill='%23d4a373'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Passeio virtual 3D interativo da maquete SketchUp do Edifício Passeo Higienópolis com avatar caminhando, iluminação dinâmica e câmera em 1ª e 3ª pessoa."
+    />
+    <script type="module" crossorigin src="./assets/index-aV30fgd_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Z_9qfT6d.css">
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <!-- Loading screen -->
+    <div id="loading-overlay" class="loading-overlay">
+      <div class="loading-card">
+        <div class="loading-eyebrow">MAQUETE 3D INTERATIVA</div>
+        <h1 class="loading-title">Edifício Passeo Higienópolis</h1>
+        <p id="loading-status" class="loading-status">Preparando ambiente 3D…</p>
+        <div class="progress-track">
+          <div id="loading-bar" class="progress-bar"></div>
+        </div>
+        <div id="loading-meta" class="loading-meta">Convertido diretamente de EDF PASSEO HIG.skp</div>
+      </div>
+    </div>
+
+    <!-- Top-left Brand Badge -->
+    <header class="brand-badge">
+      <div class="brand-title">Ed. Passeo Higienópolis</div>
+      <div class="brand-sub">Maquete SKP • Navegação em Tempo Real</div>
+    </header>
+
+    <!-- Top-right Drawer Toggle -->
+    <button id="drawer-toggle" class="icon-btn drawer-toggle" aria-label="Abrir painel de controles" title="Controles">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+      <span>Controles</span>
+    </button>
+
+    <!-- Collapsible Inspector Drawer -->
+    <aside id="inspector-drawer" class="inspector-drawer">
+      <div class="drawer-header">
+        <span>Painel da Maquete</span>
+        <button id="drawer-close" class="close-btn" aria-label="Fechar painel">×</button>
+      </div>
+
+      <section class="drawer-section">
+        <div class="section-label">Cenas e Pontos de Vista</div>
+        <div id="scene-buttons" class="chip-grid"></div>
+      </section>
+
+      <section class="drawer-section">
+        <div class="section-label">Iluminação e Horário</div>
+        <div id="lighting-presets" class="chip-grid chip-grid-2">
+          <button data-preset="morning" class="chip-btn">Manhã</button>
+          <button data-preset="noon" class="chip-btn active">Meio-dia</button>
+          <button data-preset="sunset" class="chip-btn">Fim de Tarde</button>
+          <button data-preset="night" class="chip-btn">Noturno</button>
+        </div>
+        <label class="slider-row">
+          <span>Azimute do Sol</span>
+          <span id="azimuth-value" class="mono">130°</span>
+        </label>
+        <input id="azimuth-slider" type="range" min="0" max="360" value="130" class="range-input" />
+      </section>
+
+      <section class="drawer-section">
+        <div class="section-label">Qualidade e Navegação</div>
+        <label class="toggle-row">
+          <span>Sombras em tempo real</span>
+          <input id="toggle-shadows" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Modo Fantasma (atravessar portas) <kbd>G</kbd></span>
+          <input id="toggle-ghost" type="checkbox" />
+        </label>
+        <label class="toggle-row" id="dome-toggle-row">
+          <span>Domo do Entorno 360°</span>
+          <input id="toggle-dome" type="checkbox" checked />
+        </label>
+        <div class="stats-box">
+          <div class="stat-line"><span>Posição</span><span id="stat-pos" class="mono">0.0, 0.0, 0.0 m</span></div>
+          <div class="stat-line"><span>Câmera</span><span id="stat-cam" class="mono">3ª Pessoa</span></div>
+          <div class="stat-line"><span>Desempenho</span><span id="stat-fps" class="mono">-- FPS</span></div>
+        </div>
+      </section>
+
+      <section class="drawer-section" id="model-info-section">
+        <div class="section-label">Dados da Conversão (.SKP → .GLB)</div>
+        <div id="model-info-grid" class="stats-box"></div>
+      </section>
+
+      <section class="drawer-section">
+        <div class="section-label">Atalhos</div>
+        <div class="help-list">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou Setas — Caminhar</div>
+          <div><kbd>Shift</kbd> — Andar mais rápido</div>
+          <div><kbd>Mouse</kbd> arrastar — Girar câmera</div>
+          <div><kbd>Scroll</kbd> — Zoom</div>
+          <div><kbd>V</kbd> — Alternar câmera</div>
+          <div><kbd>G</kbd> — Modo fantasma</div>
+          <div><kbd>R</kbd> — Voltar ao início</div>
+          <div>Duplo clique no modo Aéreo — Teleportar</div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Bottom Mode Switcher -->
+    <nav class="bottom-bar" aria-label="Modos de câmera">
+      <button data-mode="third" class="mode-btn active" title="3ª Pessoa (Avatar)">
+        <span>3ª Pessoa</span>
+      </button>
+      <button data-mode="first" class="mode-btn" title="1ª Pessoa (Olho 1,65m)">
+        <span>1ª Pessoa</span>
+      </button>
+      <button data-mode="aerial" class="mode-btn" title="Visão Aérea / Órbita">
+        <span>Aérea</span>
+      </button>
+      <div class="bar-divider"></div>
+      <button id="reset-btn" class="mode-btn mode-btn-icon" title="Voltar ao ponto inicial (R)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Hint toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Mobile Virtual Joystick -->
+    <div id="joystick-zone" class="joystick-zone" aria-hidden="true">
+      <div class="joystick-base">
+        <div id="joystick-thumb" class="joystick-thumb"></div>
+      </div>
+    </div>
+
+  </body>
+</html>
